@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텍스트힙 주도층(Demographics) 검증 리포트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --primary: #ec4899; /* pink-500 */
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+        body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); padding: 40px 20px; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 50px; }
+        h1 { font-size: 2.5rem; color: var(--text); margin-bottom: 10px; font-weight: 900; }
+        .highlight-title { color: var(--primary); }
+        
+        .card {
+            background: var(--white); border-radius: 16px; padding: 30px; margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border);
+        }
+        .card h2 { font-size: 1.5rem; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; display: inline-block; }
+        
+        .chart-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-top: 20px; }
+        
+        .insight-box { background: #fdf2f8; border-radius: 12px; padding: 20px; margin-top: 30px; border: 1px solid #fce7f3; }
+        .insight-box h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
+        .insight-box p { margin-bottom: 10px; color: #475569; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="highlight-title">20대 여성</span> 중심으로 관찰되는 텍스트힙 검색 트렌드</h1>
+            <p>네이버 데이터랩 인구통계(성별/연령) 필터 기반 검색 관심도 — 형태(shape) 비교 분석</p>
+        </header>
+
+        <div class="card">
+            <h2>그룹별 '텍스트힙' 검색 관심도 추이 대조</h2>
+            <p>네이버 데이터랩은 <strong>각 그룹을 자기 그룹의 최댓값=100으로 별도 정규화</strong>합니다. 따라서 이 그래프로는 <strong>그룹 간 절대 검색량을 비교할 수 없고, 시점별 곡선의 형태(shape)와 피크 시기만 비교</strong>할 수 있습니다. 아래 해석은 그 한계 안에서 읽어야 합니다.</p>
+
+            <div class="insight-box" style="background:#fff7ed;border-color:#fed7aa;">
+                <h3 style="color:#b45309;">⚠️ 방법론 주의</h3>
+                <p>① 각 선은 자기 그룹 내 상대 추이이므로 "어느 그룹이 더 크다"를 말할 수 없습니다. ② 검색량이 적은 그룹(예: 20대 남성)은 분모가 작아 구조적으로 노이즈가 커집니다 — 노이즈가 곧 "무관함"의 증거는 아닙니다. ③ 검색 관심도가 실제 독서/구매 행동으로 이어진다는 보장은 없습니다.</p>
+            </div>
+
+            <img class="chart-img" src="data/reports/naver_demographic_trend.png" alt="성별 연령별 텍스트힙 검색 추이">
+
+            <div class="insight-box">
+                <h3>🔍 데이터 해석 (Insights)</h3>
+                <p><strong>1. 20대 여성 (핑크색 실선)</strong>: 24년 하반기~25년 초 구간에서 가장 뚜렷하고 단일한 종형(bell-curve) 피크가 관찰됩니다. 이는 텍스트힙이 이 코호트에서 또렷한 시기적 관심 집중을 보였다는 점과 <strong>일관됩니다</strong>.</p>
+                <p><strong>2. 20대 남성 (파란색 점선) / 30대 여성 (보라색 점선)</strong>: 곡선이 상대적으로 산발적입니다. 다만 이는 절대 검색량이 적어 생기는 노이즈일 수 있으므로, "이 그룹과 무관하다"는 강한 결론까지 내리기는 어렵습니다.</p>
+                <p><strong>잠정 결론</strong>: 텍스트힙은 <strong>20대 여성층에서 가장 또렷하게 관찰되는 시기적 현상</strong>과 일관되며, 단순 독서 열풍보다 세대·성별 색채가 있는 트렌드일 가능성을 시사합니다. 다만 위 방법론적 한계상 "20대 여성이 전체를 지배함이 입증되었다"고까지는 단정하지 않습니다(절대량 비교 불가).</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국 독서시장 진단 (2023–2025) — 텍스트힙·노벨상 효과를 넘어서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f172a; --slate:#475569; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff; --accent:#dc2626; --good:#16a34a; --navy:#1e3a8a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:48px 20px;}
+  .wrap{max-width:980px;margin:0 auto;}
+  /* header */
+  .doc-head{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:40px;}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;}
+  h1{font-size:2.1rem;font-weight:900;letter-spacing:-1px;margin:8px 0 12px;line-height:1.25;}
+  .sub{color:var(--slate);font-size:1.05rem;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.82rem;color:var(--muted);}
+  .meta b{color:var(--slate);}
+  /* sections */
+  section{margin-bottom:48px;}
+  .sec-num{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+  h2{font-size:1.5rem;font-weight:800;margin:4px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  h3{font-size:1.12rem;font-weight:700;margin:26px 0 10px;color:var(--ink);}
+  p{margin-bottom:14px;color:#27303f;}
+  .lead{font-size:1.05rem;color:var(--slate);}
+  ul{margin:0 0 14px 22px;} li{margin-bottom:8px;}
+  /* verdict box */
+  .verdict{background:var(--ink);color:#f8fafc;border-radius:16px;padding:32px 34px;}
+  .verdict .kicker{color:#fca5a5;}
+  .verdict h2{color:#fff;border:none;font-size:1.7rem;margin:6px 0 16px;padding:0;}
+  .verdict p{color:#cbd5e1;}
+  .verdict strong{color:#fff;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px;}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;}
+  .kpi .n{font-size:1.5rem;font-weight:900;color:#fff;}
+  .kpi .l{font-size:.78rem;color:#94a3b8;margin-top:2px;}
+  .kpi .n.red{color:#fca5a5;} .kpi .n.amber{color:#fcd34d;}
+  /* cards / callouts */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .callout{border-left:4px solid var(--accent);background:#fef2f2;padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem;color:#7f1d1d;}
+  .callout.neutral{border-color:var(--navy);background:#eff6ff;color:#1e3a8a;}
+  .callout.warn{border-color:#d97706;background:#fffbeb;color:#92400e;}
+  .hyp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+  .hyp>div{border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+  .hyp h4{font-size:1rem;margin-bottom:8px;}
+  .hyp .h1{border-top:3px solid var(--good);} .hyp .h2{border-top:3px solid var(--accent);}
+  /* figure */
+  figure{margin:18px 0;}
+  .fig-img{width:100%;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff;transition:transform .15s;}
+  .fig-img:hover{transform:scale(1.006);}
+  figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0;}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:#f8fafc;color:var(--slate);font-weight:700;border-bottom:2px solid #cbd5e1;}
+  td.pos{color:var(--good);font-weight:700;} td.neg{color:var(--accent);font-weight:700;}
+  tr.total{font-weight:800;border-top:2px solid var(--ink);} tr.total td{background:#f8fafc;}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;}
+  .tag.hk{background:#fee2e2;color:#991b1b;} .tag.base{background:#e2e8f0;color:#334155;}
+  /* layer grid */
+  .layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px;}
+  .layer{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;}
+  .layer .lno{font-size:.72rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+  .layer.dim{opacity:.6;border-style:dashed;}
+  .conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px;}
+  .conv>div{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;background:#fff;}
+  .conv .big{font-size:1.05rem;font-weight:800;color:var(--accent);}
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);}
+  /* lightbox */
+  .lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.95);justify-content:center;align-items:center;cursor:zoom-out;}
+  .lb img{max-width:96%;max-height:92%;border-radius:8px;}
+  .lb .x{position:absolute;top:18px;right:28px;color:#fff;font-size:2rem;cursor:pointer;}
+  @media(max-width:640px){.hyp{grid-template-columns:1fr;}h1{font-size:1.6rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <div class="doc-head">
+    <div class="kicker">시장 진단 리포트 · Neutral Market Diagnosis</div>
+    <h1>한국 독서시장은 실제로 회복했는가?<br>'텍스트힙'과 노벨상 효과를 넘어선 진단 (2023–2025)</h1>
+    <p class="sub">검색 화제와 베스트셀러 신호 너머, 출판사 실제 재무·거시 생산지표로 본 구조 진단</p>
+    <div class="meta">
+      <span><b>분석 대상기간</b> 2021–2026 (핵심 2023–2025)</span>
+      <span><b>데이터</b> DART 36개사 · KOSIS · 네이버 · 알라딘</span>
+      <span><b>방법</b> 4-레이어 삼각측량 · 교란변수 통제</span>
+      <span><b>성격</b> 관찰적 진단(인과 아님)</span>
+    </div>
+  </div>
+
+  <!-- ===== 0. EXECUTIVE SUMMARY ===== -->
+  <section>
+    <div class="verdict">
+      <div class="kicker">핵심 결론 · Bottom Line</div>
+      <h2>독서시장의 구조적 회복은 확인되지 않는다.</h2>
+      <p>2023–2025년 한국 도서시장에서 관측된 '문학 붐'은 두 가지로 <strong>분해</strong>된다 — ⑴ <strong>약 306억 원 규모의 한강 노벨상 일회성 효과</strong>(2024년 집중, 2025년 −18% 반락)와 ⑵ 그것을 제외하면 <strong>실질 기준 −1.9% 역성장</strong>하는 기저. '텍스트힙'은 2024년 하반기 반짝 떴다가 소멸한 검색 유행이었고, 거시 출판 생산지수는 수년째 횡보했다. 독립된 4개 데이터 레이어가 모두 같은 결론으로 수렴한다.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="n amber">+306억</div><div class="l">한강 노벨상 일회성 효과 (2024 추정)</div></div>
+        <div class="kpi"><div class="n red">−1.9%</div><div class="l">한강 제외 문학시장 실질성장 (’23→’25)</div></div>
+        <div class="kpi"><div class="n red">≈0.1</div><div class="l">텍스트힙 검색 (피크 0.8 → 현재)</div></div>
+        <div class="kpi"><div class="n">~100</div><div class="l">출판 생산지수, 6년째 횡보(2020=100)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1. QUESTION & HYPOTHESES ===== -->
+  <section>
+    <div class="sec-num">01 — 분석 질문</div>
+    <h2>질문과 경쟁 가설</h2>
+    <p class="lead">언론·SNS는 '텍스트힙'과 한강 노벨상을 독서시장 부활의 신호로 다뤘다. 본 진단은 이를 검증 가능한 질문으로 환원한다.</p>
+    <p><strong>핵심 질문:</strong> 2023–2025년 한국 독서시장은 <em>구조적으로</em> 회복·성장했는가, 아니면 일시적 화제·이벤트에 그쳤는가?</p>
+    <div class="hyp">
+      <div class="h1">
+        <h4>H1 · 회복론 (구조적 전환)</h4>
+        <p style="font-size:.92rem;color:var(--slate);margin:0;">텍스트힙·노벨상이 젊은 층의 독서 수요를 구조적으로 끌어올렸다면 → 출판사 매출의 <em>전반적</em> 실질 성장, 검색 관심의 지속, 거시 생산지수 상승, 베스트셀러 구성의 항구적 전환이 동반되어야 한다.</p>
+      </div>
+      <div class="h2">
+        <h4>H2 · 일시론 (이벤트·유행)</h4>
+        <p style="font-size:.92rem;color:var(--slate);margin:0;">화제성은 특정 이벤트(노벨상)와 SNS 유행(텍스트힙)에 국한되고 기저 수요는 정체라면 → 효과는 특정 출판사·특정 연도에 집중되고 빠르게 반락하며, 거시·검색 지표는 무반응이어야 한다.</p>
+      </div>
+    </div>
+    <div class="callout neutral"><strong>반증 기준(falsification):</strong> H1이 옳다면 "한강을 제외해도 문학 출판사 매출이 실질 성장"하고 "일반 독서 검색이 상승"해야 한다. 아래 증거는 두 조건 모두 충족하지 못한다.</div>
+  </section>
+
+  <!-- ===== 2. METHODOLOGY ===== -->
+  <section>
+    <div class="sec-num">02 — 방법론</div>
+    <h2>데이터 레이어와 교란변수 통제</h2>
+    <p>단일 지표의 착시를 피하기 위해 <strong>독립적인 4개 레이어를 삼각측량</strong>한다. 가장 단단한 근거는 기업의 감사받은 실제 재무(L0)다.</p>
+    <div class="layers">
+      <div class="layer"><div class="lno">L0 · 기업 재무</div><b>DART 전자공시</b><br><span style="font-size:.85rem;color:var(--muted)">상장사 정기보고서 + 비상장 감사보고서 36개사. 매출·재고 실측.</span></div>
+      <div class="layer"><div class="lno">L1 · 거시 생산</div><b>KOSIS 생산지수</b><br><span style="font-size:.85rem;color:var(--muted)">서적출판업 등, 전년동월비(YoY)로 계절성 제거.</span></div>
+      <div class="layer"><div class="lno">L3 · 검색 수요</div><b>네이버 데이터랩</b><br><span style="font-size:.85rem;color:var(--muted)">텍스트힙·일반 독서 검색 관심도.</span></div>
+      <div class="layer dim"><div class="lno">L2 · 베스트셀러 (보조)</div><b>알라딘</b><br><span style="font-size:.85rem;color:var(--muted)">상위권 한정·salesPoint 한계로 보조 참고만.</span></div>
+    </div>
+    <h3>통제한 교란변수</h3>
+    <ul>
+      <li><strong>한강/노벨상 효과</strong> — 한강 작품 보유 출판사(창비·문학동네)를 분리 집계.</li>
+      <li><strong>계절성</strong> — KOSIS 원지수의 12월 급등을 YoY로 제거.</li>
+      <li><strong>인플레이션</strong> — 명목 매출을 2023 불변가로 실질 환산(누적 디플레이터 ≈1.044).</li>
+      <li><strong>지표 정의</strong> — 알라딘 salesPoint는 판매량이 아닌 인기지표, 네이버는 그룹별 정규화라 절대 비교 불가 → 해석 한정.</li>
+      <li><strong>체리피킹 배제</strong> — 잘 맞는 한 회사가 아니라 <em>세그먼트 전수</em>를 집계.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 3. FINDINGS ===== -->
+  <section>
+    <div class="sec-num">03 — 핵심 발견</div>
+    <h2>증거</h2>
+
+    <h3>F1. 시장 지형 — '출판'의 매출 얼굴은 교육·유통이다</h3>
+    <p>DART 기준 매출 상위는 교보문고·메가스터디·웅진씽크빅·예스24·대교로, 교육·유통이 지배한다. 우리가 묻는 '문학 단행본'은 매출 100~460억 원대의 중간 규모 세그먼트다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/dart_all_publishers.png" alt="출판사 매출 순위 및 문학 세그먼트 추이" onclick="lb(this.src)">
+      <figcaption>그림 1. DART 36개사 매출 순위(좌)와 문학/일반 단행본 출판사 매출 추이(우). 단위: 억원.</figcaption>
+    </figure>
+
+    <h3>F2. 핵심 분해 — '문학 붐' = 한강 일회성 + 실질 역성장 기저</h3>
+    <p>문학/일반 11개사를 <strong>전수 집계</strong>하면 2024년 세그먼트 매출이 +12% 반등한다. 그러나 이 반등은 거의 전적으로 한강 작품을 보유한 2개사(창비·문학동네)에서 나온다. 반사실(한강 없는 9개사의 성장률 +1.2%를 적용)과 비교하면 한강 프리미엄은 <strong>2024년 단년 약 +306억 원</strong>으로 추정되며, 2025년 −18% 반락한다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/segment_decomposition.png" alt="문학 세그먼트 한강 효과 분해 및 실질 환산" onclick="lb(this.src)">
+      <figcaption>그림 2. (좌) 한강 보유 2개사 vs 기저 9개사 매출 분해. (우) 기저 9개사 명목 vs 실질. 단위: 억원.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>그룹</th><th>2023</th><th>2024</th><th>2025</th><th>’23→’25 명목</th><th>실질</th></tr></thead>
+      <tbody>
+        <tr><td>전체 11개사</td><td>2,744</td><td>3,083</td><td>2,949</td><td class="pos">+7.5%</td><td>+2.9%</td></tr>
+        <tr><td><span class="tag hk">한강</span> 창비·문학동네</td><td>577</td><td>890</td><td>729</td><td class="pos">+26.3%</td><td>—</td></tr>
+        <tr class="total"><td><span class="tag base">기저</span> 한강 없는 9개사</td><td>2,167</td><td>2,193</td><td>2,220</td><td>+2.5%</td><td class="neg">−1.9%</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>판정:</strong> 반증 기준의 첫 조건 — "한강을 제외해도 문학시장이 실질 성장" — 은 충족되지 않는다. 기저는 명목 횡보, <strong>실질 −1.9% 역성장</strong>이다.</div>
+
+    <h3>F3. 거시 생산은 횡보, 위축은 '선택적'이었다</h3>
+    <p>서적출판 생산지수는 2020년 이후 100 안팎에서 횡보한다(2025년 103.8 ≈ 2022–23년 수준). 2024년 말 급락은 계절성을 제거한 YoY로 보면 −24.9%로 실재하나, 같은 시기 창작·예술 서비스업은 −1.4%로 평탄해 '문화 전반 위축'이 아닌 출판·영화 중심의 <strong>선택적 위축</strong>이었다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/l1_book_yoy.png" alt="서적출판 생산지수 YoY" onclick="lb(this.src)">
+      <figcaption>그림 3. 서적출판업 생산지수 원지수(상) vs 전년동월비 YoY(하). 계절성 제거.</figcaption>
+    </figure>
+    <figure>
+      <img class="fig-img" src="data/reports/l4_culture_vs_total.png" alt="부문별 YoY 선택성" onclick="lb(this.src)">
+      <figcaption>그림 4. 부문별 생산지수 YoY — 출판·영화관 동반 급락, 창작·예술은 평탄.</figcaption>
+    </figure>
+
+    <h3>F4. 화제는 소멸했고, 일반 독서 관심은 오히려 하락했다</h3>
+    <p>'텍스트힙' 검색은 2024년 8월 정점(0.8) 후 최근 약 0.1로 사실상 소멸한 전형적 유행 곡선이다. 더 중요한 건 <strong>일반 독서('독서/책읽기') 검색이 추세적으로 하락</strong>(연평균 0.84→0.26)했다는 점 — 반증 기준의 둘째 조건도 충족되지 않는다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/reality_check.png" alt="텍스트힙 소멸·일반독서 하락·출판 횡보" onclick="lb(this.src)">
+      <figcaption>그림 5. ① 텍스트힙 검색(소멸) ② 일반 독서 검색(하락) ③ 출판 생산지수(횡보).</figcaption>
+    </figure>
+
+    <h3>F5. 유일한 예외 — 민음사, 그러나 n=1</h3>
+    <p>한강 작품이 <strong>없는</strong> 민음사는 노벨상과 무관하게 매출이 꾸준히 성장(2023→2025 +45%)했고, 재고/매출 비율이 48%→36%로 개선돼 <strong>건전한 실수요 성장</strong>의 모습이다. 텍스트힙(20대의 고전·세계문학 소비, '민음사 북클럽')과 부합할 수 있다. 그러나 같은 기저 그룹에서 다산북스(−12%)·북이십일(−17%)·김영사(−3%)가 동시에 줄어 <strong>세그먼트 추세로 일반화할 수 없는 단일 사례</strong>다.</p>
+    <table>
+      <thead><tr><th>문학 3사</th><th>재고/매출 ’23</th><th>’24</th><th>’25</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><td>민음사</td><td>48%</td><td>44%</td><td>36%</td><td style="text-align:left;color:var(--good)">회전 개선 = 건전 성장</td></tr>
+        <tr><td>문학동네</td><td>34%</td><td>24%</td><td>33%</td><td style="text-align:left;color:var(--muted)">노벨 소진 후 환원</td></tr>
+        <tr><td>김영사</td><td>28%</td><td>27%</td><td>32%</td><td style="text-align:left;color:var(--accent)">정체 속 재고 증가</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img class="fig-img" src="data/reports/dart_literary_financials.png" alt="문학 3사 매출·재고" onclick="lb(this.src)">
+      <figcaption>그림 6. 김영사·민음사·문학동네 매출(좌)·재고자산(우) 추이. 단위: 억원.</figcaption>
+    </figure>
+
+    <h3>F6. 수렴 — 독립된 네 신호가 같은 결론을 가리킨다</h3>
+    <p>서로 방법·출처가 독립인 지표들이 모두 "구조적 회복 없음"으로 수렴한다. 단일 지표 오류 가능성을 상쇄하는 가장 강한 근거다.</p>
+    <div class="conv">
+      <div><div class="big">−1.9%</div>L0 출판사 실매출<br>(한강 제외, 실질)</div>
+      <div><div class="big">≈ 0%</div>L1 생산지수<br>(횡보, 실질 감소)</div>
+      <div><div class="big">↓</div>L3 일반 독서 검색<br>(추세 하락)</div>
+      <div><div class="big">소멸</div>텍스트힙 화제<br>(유행 종료)</div>
+    </div>
+  </section>
+
+  <!-- ===== 4. LIMITATIONS ===== -->
+  <section>
+    <div class="sec-num">04 — 한계</div>
+    <h2>이 진단이 말하지 않는 것</h2>
+    <ul>
+      <li><strong>관찰적 분석</strong> — 통제집단이 없어 인과가 아닌 시기적 상관·정합성만 진술한다.</li>
+      <li><strong>표본 한계</strong> — 외부감사 비대상 소형 출판사(열린책들·사계절 등)는 DART에 재무가 없어 누락. 영세 독립출판의 질적 성장은 포착 못 한다.</li>
+      <li><strong>연결 우선</strong> — 비상장 매출에 비출판 부문(IP·구독 등)이 일부 혼입될 수 있다.</li>
+      <li><strong>대용지표</strong> — 검색 관심도≠독서 행동, salesPoint≠판매량. 2025년 일부 수치는 잠정.</li>
+      <li><strong>민음사 단일사례</strong> — 흥미로운 신호이나 인과(북클럽 효과)는 회사 부문별 데이터 없이는 확증 불가.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 5. CONCLUSION ===== -->
+  <section>
+    <div class="sec-num">05 — 결론</div>
+    <h2>진단</h2>
+    <p class="lead">증거는 H2(일시론)를 지지한다. 텍스트힙과 한강 노벨상은 한국 독서시장에 <strong>실재했지만 일시적이고 국소적인</strong> 자극이었다.</p>
+    <p>관측된 '문학 붐'은 약 306억 원의 노벨상 일회성 효과(2024년 집중, 2025년 반락)와 실질 역성장(−1.9%)하는 기저로 분해된다. 거시 생산은 횡보, 화제는 소멸, 일반 독서 관심은 하락했으며, 네 개의 독립 신호가 일관되게 "구조적 회복 없음"으로 수렴한다. 민음사는 노벨상과 무관한 건전 성장의 유일한 예외이나, 시장 추세가 아닌 단일 사례로 남는다.</p>
+    <div class="callout"><strong>한 문장 진단:</strong> 한국 독서시장은 '회복'이 아니라, 큰 이벤트 한 번과 짧은 유행이 잠시 가린 <strong>실질 정체</strong> 상태에 있다. — <em>신뢰도: 높음(4개 독립 레이어 수렴)</em></div>
+  </section>
+
+  <footer>
+    출처: 금융감독원 전자공시(DART) · 통계청 KOSIS · 네이버 데이터랩 · 알라딘 TTB. ·
+    분석 성격: 관찰적 시장 진단(인과의 직접 입증 아님). · 실질 환산 디플레이터는 근사 CPI(2024 +2.3%, 2025 +2.1%) 기준. ·
+    재현 스크립트: <code>scratch/fetch_all_publishers.py</code>, <code>plot_segment_decomposition.py</code> 외. · © 2026 Reading Market Diagnosis.
+  </footer>
+
+</div>
+
+<div class="lb" id="lb" onclick="this.style.display='none'"><span class="x">&times;</span><img id="lbimg" src="" alt=""></div>
+<script>
+  function lb(src){var b=document.getElementById('lb');document.getElementById('lbimg').src=src;b.style.display='flex';}
+</script>
+</body>
+</html>

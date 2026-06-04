@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알라딘 베스트셀러 카테고리 트렌드 (v2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Noto Sans KR',sans-serif;background:#f8fafc;color:#1e293b;padding:40px 20px;line-height:1.6;}
+  .container{max-width:1100px;margin:0 auto;}
+  header{text-align:center;margin-bottom:40px;}
+  h1{font-size:2.2rem;color:#db2777;font-weight:900;margin-bottom:8px;}
+  .subtitle{color:#64748b;}
+  .card{background:#fff;border-radius:16px;padding:30px;margin-bottom:32px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);border:1px solid #e2e8f0;}
+  .card h2{font-size:1.4rem;border-bottom:2px solid #db2777;padding-bottom:8px;margin-bottom:16px;display:inline-block;}
+  .chart-img{width:100%;border-radius:8px;border:1px solid #e2e8f0;margin-top:14px;}
+  .note{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px 16px;border-radius:0 8px 8px 0;font-size:.92rem;color:#7c2d12;margin-top:14px;}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px;}
+  th,td{padding:9px 8px;border-bottom:1px solid #f1f5f9;text-align:center;}
+  th{background:#fdf2f8;color:#9d174d;font-weight:700;}
+  td.period{text-align:left;font-weight:600;}
+  td.num{font-variant-numeric:tabular-nums;}
+  td.lit{color:#db2777;font-weight:700;}
+  td.excl{color:#64748b;}
+</style></head><body>
+<div class="container">
+  <header>
+    <h1>알라딘 베스트셀러 카테고리 트렌드</h1>
+    <p class="subtitle">36개월(2023.06~2026.05) 캐시 데이터 기반 · 카테고리 분리 집계 (v2)</p>
+  </header>
+
+  <div class="note" style="margin-bottom:28px;">⚠️ <strong>보조 참고 자료</strong>: 알라딘 베스트셀러(L2)는 표본이 상위권에 한정되고 점유율은 '목록 내 비중'일 뿐이라, 메인 보고서의 <strong>핵심 결론 근거에서는 제외</strong>되었습니다. 추세 참고용으로만 활용하세요. 핵심 근거는 KOSIS(L1)·네이버 검색(L3)입니다.</div>
+
+  <div class="card">
+    <h2>1. 카테고리별 점유율 월별 추이</h2>
+    <p>베스트셀러 Top 100 내 각 카테고리의 <strong>비중(list presence)</strong>을 월별로 추적했습니다.
+    <strong>소설/시/희곡(문학)</strong>은 2023년 하반기 평균 약 17%에서 2025년 이후 약 24%로 상승하는
+    <strong>일관된 흐름</strong>을 보입니다. 같은 기간 <strong>경제/자기계발</strong>은 약 19% → 13%로 축소되었습니다.</p>
+    <img class="chart-img" src="data/reports/aladin_category_trend.png" alt="카테고리 점유율 추이">
+    <div class="note">⚠️ <strong>해석 주의</strong>: 이 값은 베스트셀러 <em>목록 내 비중</em>일 뿐 판매량/매출이 아닙니다.
+    또한 과거 "문학 40%" 서술은 <strong>소설+에세이+만화/라이트노벨을 한 덩어리로 합산</strong>한 결과였습니다.
+    이 리포트는 세 카테고리를 <strong>분리</strong>했으며, '만화/라이트노벨'은 문학 점유율에 포함하지 않습니다(현재 약 13%).</div>
+  </div>
+
+  <div class="card">
+    <h2>2. 기준 시점별 점유율 + '한강' 효과 분리</h2>
+    <p>맨 오른쪽 열은 저자가 '한강'인 도서를 제외하고 재계산한 소설/시/희곡 점유율입니다.
+    노벨상(2024-10) 직후 소설 점유율 상승분의 상당 부분이 한강 효과이지만, 한강을 빼더라도
+    소설 점유율이 평시 수준으로 완전히 되돌아가지는 않는다는 점이 관찰됩니다.</p>
+    <table>
+      <tr><th>시점</th><th>소설/시/희곡</th><th>에세이</th><th>만화/라노벨</th><th>경제/자기계발</th><th>소설(한강제외)</th></tr>
+      
+            <tr>
+              <td class="period">23년 8월 (평시)</td>
+              <td class="num lit">16.2%</td>
+              <td class="num">8.6%</td>
+              <td class="num">9.8%</td>
+              <td class="num">21.0%</td>
+              <td class="num excl">16.2%</td>
+            </tr>
+            <tr>
+              <td class="period">24년 8월 (노벨상 직전)</td>
+              <td class="num lit">20.6%</td>
+              <td class="num">7.2%</td>
+              <td class="num">10.4%</td>
+              <td class="num">9.8%</td>
+              <td class="num excl">20.6%</td>
+            </tr>
+            <tr>
+              <td class="period">24년 11월 (노벨상 직후)</td>
+              <td class="num lit">23.4%</td>
+              <td class="num">6.2%</td>
+              <td class="num">14.4%</td>
+              <td class="num">15.6%</td>
+              <td class="num excl">14.3%</td>
+            </tr>
+            <tr>
+              <td class="period">25년 5월</td>
+              <td class="num lit">22.2%</td>
+              <td class="num">7.6%</td>
+              <td class="num">12.4%</td>
+              <td class="num">10.0%</td>
+              <td class="num excl">19.3%</td>
+            </tr>
+    </table>
+  </div>
+</div></body></html>

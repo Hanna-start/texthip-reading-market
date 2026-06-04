@@ -1,0 +1,32 @@
+# Secrets — never commit
+.secrets.env
+api_credentials.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw / third-party scraped data — not republished (regenerate via scripts)
+data/raw/
+data/tumblbug_publication_raw.csv
+
+# Reverse-engineering & scratch artifacts (third-party downloads, probe dumps)
+scratch/bsm_*.js
+scratch/bsm_*.yaml
+scratch/bsm_*.html
+scratch/tb_app.js
+scratch/tumblbug_raw.html
+scratch/bookshopmap_home.html
+scratch/_tb_samples.txt
+scratch/*_structure.txt
+scratch/kosis_candidates.txt
+scratch/region_table_ids.txt
+scratch/table_meta.txt
+scratch/seoul_estab_probe.txt
+
+# OS
+Thumbs.db
+.DS_Store
+.gstack/

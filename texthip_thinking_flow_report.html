@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>텍스트힙 재조사 — 사고의 흐름 기록 (서점·공식통계 편)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f172a; --slate:#475569; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff; --accent:#dc2626; --good:#16a34a; --navy:#1e3a8a; --amber:#d97706;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:48px 20px;}
+  .wrap{max-width:980px;margin:0 auto;}
+  .doc-head{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:34px;}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;}
+  h1{font-size:2.05rem;font-weight:900;letter-spacing:-1px;margin:8px 0 12px;line-height:1.25;}
+  .sub{color:var(--slate);font-size:1.05rem;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.82rem;color:var(--muted);}
+  .meta b{color:var(--slate);}
+  section{margin-bottom:44px;}
+  .sec-num{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+  h2{font-size:1.5rem;font-weight:800;margin:4px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  h3{font-size:1.14rem;font-weight:700;margin:26px 0 10px;}
+  p{margin-bottom:14px;color:#27303f;}
+  .lead{font-size:1.05rem;color:var(--slate);}
+  ul{margin:0 0 14px 22px;} li{margin-bottom:8px;}
+  .verdict{background:var(--ink);color:#f8fafc;border-radius:16px;padding:32px 34px;}
+  .verdict .kicker{color:#fca5a5;}
+  .verdict h2{color:#fff;border:none;font-size:1.6rem;margin:6px 0 16px;padding:0;}
+  .verdict p{color:#cbd5e1;}
+  .verdict strong{color:#fff;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px;}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;}
+  .kpi .n{font-size:1.4rem;font-weight:900;color:#fff;}
+  .kpi .l{font-size:.76rem;color:#94a3b8;margin-top:2px;}
+  .kpi .n.red{color:#fca5a5;} .kpi .n.amber{color:#fcd34d;} .kpi .n.green{color:#86efac;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .step{position:relative;padding-left:0;}
+  .stepbadge{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:1px;color:#fff;background:var(--navy);padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+  .callout{border-left:4px solid var(--accent);background:#fef2f2;padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem;color:#7f1d1d;}
+  .callout.neutral{border-color:var(--navy);background:#eff6ff;color:#1e3a8a;}
+  .callout.good{border-color:var(--good);background:#f0fdf4;color:#166534;}
+  .callout.warn{border-color:var(--amber);background:#fffbeb;color:#92400e;}
+  .quote{font-style:italic;color:var(--slate);border-left:4px solid #cbd5e1;padding:6px 16px;margin:14px 0;background:#f8fafc;}
+  figure{margin:18px 0;}
+  .fig-img{width:100%;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff;transition:transform .15s;}
+  .fig-img:hover{transform:scale(1.006);}
+  figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0;}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:#f8fafc;color:var(--slate);font-weight:700;border-bottom:2px solid #cbd5e1;}
+  td.pos{color:var(--good);font-weight:700;} td.neg{color:var(--accent);font-weight:700;}
+  tr.hl td{background:#f0fdf4;}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;}
+  .tag.up{background:#dcfce7;color:#166534;} .tag.dn{background:#fee2e2;color:#991b1b;} .tag.flat{background:#e2e8f0;color:#334155;}
+  .tag.new{background:#1e3a8a;color:#fff;} .tag.old{background:#e2e8f0;color:#64748b;}
+  .conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px;}
+  .conv>div{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;background:#fff;}
+  .conv .big{font-size:1.25rem;font-weight:900;}
+  .conv .big.dn{color:var(--accent);} .conv .big.up{color:var(--good);} .conv .big.flat{color:var(--slate);}
+  .datacat{font-size:.84rem;}
+  .datacat td .cols{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,monospace;word-break:break-all;}
+  .grp{font-weight:800;color:var(--navy);background:#eff6ff;}
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);}
+  .lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.95);justify-content:center;align-items:center;cursor:zoom-out;}
+  .lb img{max-width:96%;max-height:92%;border-radius:8px;}
+  .lb .x{position:absolute;top:18px;right:28px;color:#fff;font-size:2rem;cursor:pointer;}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:34px;}
+  .toc ol{margin:6px 0 0 20px;} .toc li{margin-bottom:5px;font-size:.92rem;}
+  .toc a{color:var(--navy);text-decoration:none;} .toc a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-head">
+    <div class="kicker">텍스트힙 재조사 · 세션 기록</div>
+    <h1>사고의 흐름 — 서점, 그리고 "공신력 있는 데이터"를 좇아간 기록</h1>
+    <p class="sub">"텍스트힙은 잠깐 관찰된 현상"이라는 잠정 결론에서 출발해, 독서시장(특히 서점)을
+       공식 통계로 다시 검증하며 따라간 생각의 궤적. 결론보다 <b>어떻게 생각했는가</b>를 남긴다.</p>
+    <div class="meta">
+      <span><b>작성</b> 2026-06-04</span>
+      <span><b>성격</b> 관찰적 검증 · 사고흐름 기록(인과 아님)</span>
+      <span><b>핵심 신규데이터</b> 문체부 콘텐츠산업조사 · 통계청 전국사업체조사(서울)</span>
+      <span><b>이미지</b> 클릭 시 확대</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>이 문서의 흐름</b>
+    <ol>
+      <li><a href="#s0">출발점 — "내 가설은 증명할 길이 애매하다"</a></li>
+      <li><a href="#s1">"애매하다"의 정체 — 측정이 아니라 정의의 문제</a></li>
+      <li><a href="#s2">곁가지 — 민음사는 왜 잘나가나? (답이 아니라 새 질문)</a></li>
+      <li><a href="#s3">의심 — 독립서점 폐점 데이터는 믿을 만한가?</a></li>
+      <li><a href="#s4">공식 데이터 ① 전국 — 서점은 줄지 않았다(?)</a></li>
+      <li><a href="#s5">한계 — '독립서점'은 공식 통계에 없는 개념 (+지도 무산)</a></li>
+      <li><a href="#s6">공식 데이터 ② 서울 — 완만한 감소 후 횡보</a></li>
+      <li><a href="#s7">메타 결론 — 공신력 데이터끼리도 어긋난다</a></li>
+      <li><a href="#data">부록 — 우리가 보유한 데이터 목록(헤더 포함)</a></li>
+    </ol>
+  </div>
+
+  <!-- 0 -->
+  <section id="s0" class="step">
+    <div class="sec-num">흐름 00 · 출발점</div>
+    <h2>"텍스트힙은 잠깐 관찰된 현상이고, 내 가설은 증명할 길이 애매하다"</h2>
+    <p class="lead">이번 세션은 이전 결론 위에서 시작했다: <b>텍스트힙은 기성 고전·세계문학을
+      소비하는 좁은 취향으로만 확인되고, 책을 만들고 파는 공급 쪽에는 흔적이 없다.</b>
+      세 개의 공급 지표가 같은 방향을 가리켰다.</p>
+    <div class="conv">
+      <div><div class="big dn">월 2,060</div><div>텍스트힙 검색량<br>(피크에도 민음사의 1/10)</div></div>
+      <div><div class="big dn">−36%</div><div>텀블벅 문학 독립출판<br>(2021→2025)</div></div>
+      <div><div class="big dn">143→36</div><div>독립서점 신규 개점<br>(2018→2025)</div></div>
+    </div>
+    <figure>
+      <img class="fig-img" src="data/reports/texthip_search_reality.png" alt="텍스트힙 검색 절대량">
+      <figcaption>① 검색 절대량 — 텍스트힙은 피크에서도 니치였다. (네이버 검색광고 환산)</figcaption>
+    </figure>
+    <figure>
+      <img class="fig-img" src="data/reports/tumblbug_decomposition.png" alt="텀블벅 분해">
+      <figcaption>② 텀블벅 출판펀딩 분해 — 2023년 폭증은 전자책·부업상품이고, 진짜 문학 독립출판은 −36%. (전수 16,625건)</figcaption>
+    </figure>
+    <p>사용자의 출발 명제는 명확했다 — <span class="quote">"텍스트힙은 그냥 잠깐 관찰된 현상이라고 보는 게 맞고,
+      오히려 텍스트힙에서 벗어나 독서시장을 관찰해 보는 게 필요할 것 같다. 그래서 내가 처음 세운 가설은
+      증명할 길이 애매하다는 게 내 결론이다."</span></p>
+  </section>
+
+  <!-- 1 -->
+  <section id="s1" class="step">
+    <div class="sec-num">흐름 01 · 개념 정리</div>
+    <h2>"애매하다"의 정체 — 측정이 아니라 '정의'의 문제</h2>
+    <p>여기서 한 단어를 정밀하게 나눴다. "애매하다"에는 두 종류가 있다.</p>
+    <div class="conv">
+      <div><div class="big flat">측정 애매</div><div>숫자가 노이즈·모순이라<br>뭐라 말 못 함 — <b>우리 경우 아님</b></div></div>
+      <div><div class="big flat">정의 애매</div><div>숫자는 또렷한데 "확인됨"의<br>기준을 안 정해서 — <b>우리 경우</b></div></div>
+    </div>
+    <p>우리가 본 공급 지표 세 개는 한 방향으로 깔끔하게 모였다. 애매한 건 숫자가 아니라,
+      거기에 붙일 <b>판정 단어</b>("확인됨/안 됨")였다.</p>
+    <div class="callout neutral">
+      <b>핵심 재구성</b> — 처음 질문 "수치로 확인되나(있나/없나)"는 거의 항상 "예"가 나오는 낮은 바였다.
+      의미 있는 질문은 "<b>얼마나</b> 확인되나(degree)"였고, 그 크기를 재본 결과는 <b>"작고 좁다"</b>로
+      또렷하게 나왔다. → 분석은 실패가 아니라, <b>"약하다"는 답을 찾아낸 것</b>이다. (null도 답이다.)
+    </div>
+    <p class="quote">정리된 한 문장: "텍스트힙은 담론·검색에서는 잠깐 떴지만, 책을 만들고 파는 시장 행동으로는
+      거의 번지지 않았다."</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2" class="step">
+    <div class="sec-num">흐름 02 · 곁가지</div>
+    <h2>민음사는 왜 잘나가나? — "답"이 아니라 "새 질문"</h2>
+    <p>유일한 양성 신호였던 민음사(+45%)를 두고 물었다: "민음사가 잘해서가 답인가? 유튜브도 흥하고
+      에디터 활동도 활발한데, 이게 답이 되려나?" 매력적인 가설이지만 두 함정을 통과하지 못한다.</p>
+    <ul>
+      <li><b>닭이 먼저냐 달걀이 먼저냐</b> — "유튜브가 흥해서 컸다"인지 "이미 잘나가서 유튜브에 투자할 여력이 있었다"인지, 가진 데이터로는 방향을 못 가린다.</li>
+      <li><b>생존편향(n=1)</b> — 다른 출판사도 다 SNS·유튜브를 한다. 우리가 민음사 유튜브를 떠올리는 건 민음사가 <i>이겼기 때문</i>이다. 이긴 곳의 특징을 골라 원인이라 부르는 건 이야기일 뿐 답이 아니다.</li>
+    </ul>
+    <p>사용자 스스로 회의했다 — <span class="quote">"근데 책 사는 사람들이 에디터 보고 책 사나... 잘 모르겠네."</span>
+      그 의심이 맞다. 검증 안 된 가설엔 기대지 않기로 했다.</p>
+    <div class="callout good">
+      <b>흥미로운 반전</b> — 민음사 성장이 정말 '브랜드·콘텐츠 실행력' 때문이라면, 그건 "시장에 텍스트힙
+      물결이 일어서"가 아니라 "한 회사가 마케팅을 잘해서"라는 뜻 → 오히려 <b>"텍스트힙 = 시장 운동 아님"
+      결론을 보강</b>한다. (검증하려면 민음사 하나가 아니라 여러 출판사를 나란히 비교해야 함 — 향후 과제.)
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3" class="step">
+    <div class="sec-num">흐름 03 · 의심</div>
+    <h2>"독립서점 폐점 데이터, 그거 믿을 만해? 공신력 있어?"</h2>
+    <p>독립서점 폐점 데이터의 출처를 되물었다. 정직한 답:</p>
+    <ul>
+      <li>출처 = <b>주식회사 동네서점</b>(bookshopmap.com)의 「2025 동네서점 트렌드 리포트」.</li>
+      <li>✅ 독립서점 개념을 정확히 표적하는 사실상 유일한 시계열(언론도 이걸 인용).</li>
+      <li>❌ 그러나 <b>사기업의 자체 등록 집계</b> — 공식 통계 아님, 감사 없음. 내부 모순도 있었다(운영수 874 vs 보도자료 926).</li>
+    </ul>
+    <p>→ "공신력 있는 정부 통계로도 확인해 보자"로 자연스럽게 이동. 사용자의 직감:
+      <span class="quote">"자영업자 데이터 이런 거 찾아봐야 하는 거 아니야? 서울시에서 제공하는 거 있을 텐데."</span></p>
+    <div class="callout warn">
+      <b>막다른 길 하나</b> — 처음 떠올린 LOCALDATA(인허가) 데이터는 서점에 안 맞는다. 서점(서적 소매업)은
+      <b>인허가 업종이 아니라서</b>(허가 없이 책 판매 가능) 인허가 DB에 안 잡힌다. → 통계청·문체부의
+      사업체 통계로 방향 전환.
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4" class="step">
+    <div class="sec-num">흐름 04 · 공식 데이터 ① (전국)</div>
+    <h2>의외의 결과 — "서점은 줄지 않았다(?)"</h2>
+    <p><b>문화체육관광부 「콘텐츠산업조사」</b>(국가승인통계)에서 서점(서적·잡지 소매업) 사업체수를
+      받았다. 예상과 반대로 — 줄기는커녕 늘었다.</p>
+    <table>
+      <thead><tr><th>연도</th><th>2018</th><th>2020</th><th>2022</th><th>2023</th></tr></thead>
+      <tbody>
+        <tr><td>전국 서점 사업체수</td><td>4,478</td><td>4,751</td><td>5,974</td><td class="pos">8,242</td></tr>
+      </tbody>
+    </table>
+    <p>하지만 성급하면 안 된다. 세 단서를 달았다:</p>
+    <ul>
+      <li><b>① 2021·2023 급증은 십중팔구 아티팩트</b> — 사업체수가 한 해 +38%(2022→2023)는 실제 개점이 아니라 조사방식·산업분류 변경일 가능성이 높다. "증가" 크기를 과신 금지.</li>
+      <li><b>② '독립서점'이 아니다</b> — 대형·온라인·중고 다 포함한 <i>모든 책 소매업</i>.</li>
+      <li><b>③ 2023에서 끝난다</b> — 텍스트힙 피크(2024-08)는 이 통계 <i>이후</i>라 안 잡힌다.</li>
+    </ul>
+    <h3>화해 — 두 데이터는 모순이 아니라 '다른 것'을 잰다 (stock vs flow)</h3>
+    <figure>
+      <img class="fig-img" src="data/reports/bookstore_official_vs_donne.png" alt="공식 통계 vs 동네서점">
+      <figcaption>왼쪽=공식 총수(늘어남, 단 급증은 방식 변경 의심) · 오른쪽=동네서점 총수(↑)와 신규개점(↓).
+        둘 다 <b>총수(stock)는 증가</b>로 일치하고, 동네서점의 '감소'는 <b>신규개점(flow)</b> 신호였다.</figcaption>
+    </figure>
+    <div class="callout">
+      <b>욕조 비유</b> — 물(총 서점 수)은 계속 차오르지만, 수도꼭지(신규개점)를 점점 잠그고 있는 상태.
+      배수구(폐점)는 조금씩 더 열린다(누적 폐점 80→256곳). → <b>"텍스트힙이 서점 창업 붐을 일으켰나?"
+      답은 '아니오'</b>. 붐이었다면 신규개점이 늘었어야 한다.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5" class="step">
+    <div class="sec-num">흐름 05 · 한계의 직면</div>
+    <h2>"근데 이게 우리가 타깃하는 독립서점인지, 그냥 아무 서점인지 알 길이 없다"</h2>
+    <p>이번 조사 전체에서 가장 중요한 한계를 정확히 찌른 지점. 맞다 — 공식 데이터는 독립서점을 못 가린다.
+      이유가 핵심이다:</p>
+    <div class="callout neutral">
+      <b>'독립서점'은 행정/산업 분류가 아니라 문화적 개념이다.</b> 정부 통계는 사업자등록·산업분류 코드로
+      세상을 나누는데, "독립서점"이라는 코드는 존재하지 않는다. 그래서 — <b>공신력 있으면서 동시에 독립서점만
+      콕 집는 데이터는 원리적으로 없다.</b> 공식 데이터는 표적이 흐리고, 동네서점 데이터는 공신력이 약하다.
+      두 약점이 정확히 반대편이라 서로 완전히 메워주지 못한다.
+    </div>
+    <h3>곁가지 — 지도 시도와 무산</h3>
+    <p>"개점·폐점을 서울 지도에 동적으로 보여달라"는 요청을 검토했다. bookshopmap API 스펙까지 직접
+      확인한 결과:</p>
+    <ul>
+      <li>✅ 좌표(lat/lng)·주소·<b>개점일</b>은 있다. 그리고 정확히 독립서점만 담긴 데이터다.</li>
+      <li>❌ <b>폐점일 필드가 아예 없다.</b> 살아있는 지도라 현재 영업 매장만 보여주고, <i>언제·어디서 닫았는지</i> 기록이 공개돼 있지 않다. (게다가 API는 인증벽으로 막혀 있다.)</li>
+    </ul>
+    <div class="callout warn">
+      우리가 가진 폐점 정보는 <b>전국 합계 숫자</b>(누적 80→256곳)뿐, <b>좌표 붙은 개별 목록</b>이 아니다.
+      "폐점이 늘었다"고 <i>말은</i> 해도 <i>지도에 점은</i> 못 찍는다. → 데이터가 부족해 지도는 접었다.
+    </div>
+    <p class="quote">텍스트힙·독립서점·1인출판 — 사용자가 관심 가진 것들은 하필 공식 통계의 사각지대에
+      들어앉아 있다. 전부 '법적 업종'이 아니라 '문화 현상'이기 때문이다. 이것이 "해석은 되는데 명확히
+      보여주는 건 없다"의 진짜 이유다.</p>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6" class="step">
+    <div class="sec-num">흐름 06 · 공식 데이터 ② (서울)</div>
+    <h2>서울만 — 완만한 감소 후 횡보</h2>
+    <p>"서울만 다시 보자"는 요청에, 더 엄밀한 <b>통계청 전국사업체조사</b>(행정 등록 기반 센서스)에서
+      서울 순수 서점(서적·잡지류 소매업, KSIC G47611)을 뽑았다. 2024년까지 있고, 2023년 값이
+      10차·11차 분류 테이블에서 정확히 일치(1,313=1,313) — <b>방법론 단절 없는 깨끗한 시계열</b>.</p>
+    <div class="conv">
+      <div><div class="big">1,440</div><div>2021</div></div>
+      <div><div class="big">1,388</div><div>2022</div></div>
+      <div><div class="big dn">1,313</div><div>2023 (−8.8%)</div></div>
+      <div><div class="big">1,326</div><div>2024 (+1.0%)</div></div>
+    </div>
+    <figure>
+      <img class="fig-img" src="data/reports/seoul_bookstore.png" alt="서울 서점 추이">
+      <figcaption>서울 서점은 텍스트힙 기간 완만히 줄다가 2024년 소폭 반등. '붐'도 '소멸'도 아닌
+        완만한 위축 후 횡보. (통계청 전국사업체조사 센서스)</figcaption>
+    </figure>
+    <div class="callout">
+      <b>정직한 수정</b> — 앞(흐름 04)에서 기댔던 "공식 총수는 늘었다(문체부)"는, 더 엄밀한 통계청
+      센서스(서울)로 보면 오히려 줄어든다. 문체부의 급증은 조사방식 영향이 컸을 가능성이 크다.
+      <b>더 믿을 만한 센서스는 완만한 감소를 보여준다.</b>
+    </div>
+  </section>
+
+  <!-- 7 verdict -->
+  <section id="s7">
+    <div class="verdict">
+      <div class="kicker">흐름 07 · 메타 결론</div>
+      <h2>공신력 있는 데이터끼리도 어긋난다 — 그게 답이다</h2>
+      <p>같은 "서점 수"인데도 어느 공식 통계를 보느냐에 따라 늘기도(문체부) 줄기도(통계청) 한다.
+        데이터가 틀려서가 아니라 <strong>조사 방식·모집단·정의가 다르기 때문</strong>이다.
+        사용자가 처음부터 느낀 <strong>"명확하게 보여주는 건 어디에도 없다"</strong>가, '서울 서점'이라는
+        좁은 질문에서도 똑같이 재현됐다.</p>
+      <p>그래도 공통점은 분명하다 — <strong>어느 통계로 봐도, 텍스트힙 기간에 서점이 늘어난(붐) 흔적은
+        없다.</strong> 감소이거나 횡보. 처음의 큰 질문에 대한 답은 여전히 같다:
+        <strong>생산이 아닌 소비, 운동이 아닌 취향.</strong></p>
+      <div class="kpis">
+        <div class="kpi"><div class="n">정의 애매</div><div class="l">측정이 아니라 '확인됨'의 기준 문제</div></div>
+        <div class="kpi"><div class="n green">문체부 ↑</div><div class="l">전국 서점(방식 변경 의심)</div></div>
+        <div class="kpi"><div class="n red">통계청 ↓</div><div class="l">서울 서점 −8.8%(더 엄밀)</div></div>
+        <div class="kpi"><div class="n amber">붐 없음</div><div class="l">모든 통계 공통</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- data inventory -->
+  <section id="data">
+    <div class="sec-num">부록 · 보유 데이터 목록</div>
+    <h2>지금 우리가 가지고 있는 데이터 (헤더 포함)</h2>
+    <p class="lead"><code>data/</code> 폴더의 모든 CSV. <span class="tag new">NEW</span> = 이번 세션 신규 생성.
+      <span class="tag old">대체됨</span> = 더 나은 데이터로 대체된 보조 파일.</p>
+    <table class="datacat">
+      <thead><tr><th>파일 · 내용</th><th>행</th><th>헤더(컬럼)</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">① 검색 · 담론 (수요 측)</td></tr>
+        <tr><td><b>texthip_absolute_volume.csv</b><br>텍스트힙 절대 검색량 시계열(백캐스트)</td><td>29</td><td class="cols">month, ratio, abs_volume</td></tr>
+        <tr><td><b>naver_searchad_absolute.csv</b><br>키워드별 절대 월 검색량(검색광고 API)</td><td>10</td><td class="cols">keyword, pc, mobile, total, comp_idx</td></tr>
+        <tr><td><b>l3_naver_trends.csv</b><br>네이버 데이터랩 검색추이(키워드·시계열)</td><td>1,895</td><td class="cols">date, metric, value, layer, source</td></tr>
+        <tr><td><b>l3_naver_demographics.csv</b><br>텍스트힙 성·연령 검색추이</td><td>58</td><td class="cols">date, layer, metric, value, source</td></tr>
+
+        <tr class="grp"><td colspan="3">② 거시 생산 (KOSIS 시장 골격)</td></tr>
+        <tr><td><b>l1_market_skeleton.csv</b> / <b>_extended.csv</b><br>서적출판 생산지수 등 거시 지표</td><td>70 / 210</td><td class="cols">date, layer, metric, value, source</td></tr>
+
+        <tr class="grp"><td colspan="3">③ 베스트셀러 구성 (알라딘, 보조참고)</td></tr>
+        <tr><td><b>l2_list_presence.csv</b><br>주간 Top-100 카테고리 점유</td><td>710</td><td class="cols">date, layer, metric, value, source</td></tr>
+        <tr><td><b>l2_sales_point_trends.csv</b><br>Top-100 salesPoint 합(관심 프록시)</td><td>36</td><td class="cols">year, month, sales_point, date</td></tr>
+
+        <tr class="grp"><td colspan="3">④ 출판사 재무 (DART 전자공시)</td></tr>
+        <tr><td><b>dart_all_publishers.csv</b><br>대표 출판사 ~43곳 매출·재고 랭킹</td><td>43</td><td class="cols">search, company, segment, listed, rev_2023, inv_2023, rev_2024, inv_2024, rev_2025, inv_2025, rev_latest</td></tr>
+        <tr><td><b>dart_publisher_financials.csv</b><br>상장 출판/교육사 매출·재고 시계열</td><td>60</td><td class="cols">company, segment, year, metric, value_krw, fs</td></tr>
+        <tr><td><b>dart_literary_financials.csv</b><br>민음사·문학동네·김영사 감사보고서</td><td>18</td><td class="cols">company, year, metric, value_krw</td></tr>
+
+        <tr class="grp"><td colspan="3">⑤ 독립출판 공급 (텀블벅 전수)</td></tr>
+        <tr><td><b>tumblbug_publication_raw.csv</b><br>출판 크라우드펀딩 전수 census</td><td>16,625</td><td class="cols">id, title, categoryName, subCategoryId, state, amount, percentage, pledgedCount, fundingStartDate, endDate, isSucceeded, isEnded, type</td></tr>
+        <tr><td><b>tumblbug_yearly.csv</b><br>연도별 집계·성공률·모금액</td><td>9</td><td class="cols">year, launched, resolved, succeeded, succ_rate, pledged_won, pledged_eok, per_project_man</td></tr>
+
+        <tr class="grp"><td colspan="3">⑥ 서점 · 독립서점 (공급 생태계)</td></tr>
+        <tr><td><b>donne_bookstore_yearly.csv</b><br>독립서점 운영수·신규개점·폐점(민간)</td><td>10</td><td class="cols">year, operating_total, new_openings, cumulative_openings, cumulative_closures, source</td></tr>
+        <tr class="hl"><td><b>bookstore_official_kosis.csv</b> <span class="tag new">NEW</span><br>문체부 콘텐츠산업조사 출판산업 업종별 사업체수·매출액(전국, 2010~2023)</td><td>14</td><td class="cols">year, 출판산업_합계_사업체수, …_매출액_백만원, 일반서적출판업_*, 서적잡지_도매업_*, 서적잡지_소매업(서점)_사업체수, …_매출액_백만원, 서적임대업_*</td></tr>
+        <tr class="hl"><td><b>seoul_bookstore_kosis.csv</b> <span class="tag new">NEW</span><br>통계청 전국사업체조사 — 서울 서점 사업체수(2020~2024, 센서스)</td><td>5</td><td class="cols">year, 서적·잡지류 소매업(서점), 서적·문구용품 소매업</td></tr>
+        <tr><td><b>seoul_bookstore_official.csv</b> <span class="tag old">대체됨</span><br>문체부 지역 테이블(서울, 2년치만 잡혀 부적합)</td><td>2</td><td class="cols">year, 전국_서점, 서울_서점, 서울_점유율(%), 전국_출판업, 서울_출판업</td></tr>
+
+        <tr class="grp"><td colspan="3">⑦ 통합 (롱폼 결합본)</td></tr>
+        <tr><td><b>unified_longform.csv</b> / <b>_extended.csv</b><br>L1~L3 통합 롱폼</td><td>2,733 / 2,873</td><td class="cols">date, layer, metric, value, source</td></tr>
+      </tbody>
+    </table>
+    <div class="callout neutral">
+      <b>요약</b> — 수요(검색·베스트셀러)는 비교적 잘 측정되나, 우리가 가장 궁금한 <b>공급·문화 층(독립서점·1인출판)</b>은
+      공신력 데이터가 얇거나 표적이 안 맞는다. 이번 세션은 그 빈틈을 공식 서점 통계(문체부·통계청)로 메우려 했고,
+      그 과정에서 "공신력과 표적은 동시에 만족하기 어렵다"는 구조적 한계를 확인했다.
+    </div>
+  </section>
+
+  <footer>
+    <p><b>텍스트힙 재조사 — 사고의 흐름 기록</b> · 2026-06-04 작성. 관찰적 검증(인과 아님).</p>
+    <p>관련 산출물: <code>texthip_reading_market_report.html</code>(결론판) ·
+       <code>texthip_report_rigorous_appendix.html</code>(엄밀판 부록) ·
+       <code>텍스트힙_재조사_과정.md</code>(전 과정 기록).</p>
+    <p>신규 스크립트: <code>scratch/fetch_bookstore_official.py</code> ·
+       <code>fetch_seoul_bookstore2.py</code> · <code>plot_bookstore_official.py</code> ·
+       <code>plot_seoul_bookstore.py</code>.</p>
+  </footer>
+
+</div>
+
+<div class="lb" id="lb"><span class="x">&times;</span><img id="lbimg" src="" alt=""></div>
+<script>
+  var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+  document.querySelectorAll('.fig-img').forEach(function(im){
+    im.addEventListener('click',function(){lbimg.src=im.src;lb.style.display='flex';});
+  });
+  lb.addEventListener('click',function(){lb.style.display='none';lbimg.src='';});
+</script>
+</body>
+</html>

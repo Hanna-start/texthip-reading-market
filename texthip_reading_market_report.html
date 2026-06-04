@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>텍스트힙은 독서시장에서 확인되는가 — 생산이 아닌 소비, 운동이 아닌 취향</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f172a; --slate:#475569; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff; --accent:#dc2626; --good:#16a34a; --navy:#1e3a8a; --amber:#d97706;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:48px 20px;}
+  .wrap{max-width:980px;margin:0 auto;}
+  .doc-head{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:40px;}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;}
+  h1{font-size:2.05rem;font-weight:900;letter-spacing:-1px;margin:8px 0 12px;line-height:1.25;}
+  .sub{color:var(--slate);font-size:1.05rem;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.82rem;color:var(--muted);}
+  .meta b{color:var(--slate);}
+  section{margin-bottom:48px;}
+  .sec-num{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+  h2{font-size:1.5rem;font-weight:800;margin:4px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  h3{font-size:1.14rem;font-weight:700;margin:26px 0 10px;}
+  p{margin-bottom:14px;color:#27303f;}
+  .lead{font-size:1.05rem;color:var(--slate);}
+  ul{margin:0 0 14px 22px;} li{margin-bottom:8px;}
+  .verdict{background:var(--ink);color:#f8fafc;border-radius:16px;padding:32px 34px;}
+  .verdict .kicker{color:#fca5a5;}
+  .verdict h2{color:#fff;border:none;font-size:1.6rem;margin:6px 0 16px;padding:0;}
+  .verdict p{color:#cbd5e1;}
+  .verdict strong{color:#fff;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px;}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;}
+  .kpi .n{font-size:1.4rem;font-weight:900;color:#fff;}
+  .kpi .l{font-size:.76rem;color:#94a3b8;margin-top:2px;}
+  .kpi .n.red{color:#fca5a5;} .kpi .n.amber{color:#fcd34d;} .kpi .n.green{color:#86efac;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .callout{border-left:4px solid var(--accent);background:#fef2f2;padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem;color:#7f1d1d;}
+  .callout.neutral{border-color:var(--navy);background:#eff6ff;color:#1e3a8a;}
+  .callout.good{border-color:var(--good);background:#f0fdf4;color:#166534;}
+  .callout.warn{border-color:var(--amber);background:#fffbeb;color:#92400e;}
+  .hyp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+  .hyp>div{border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+  .hyp h4{font-size:1rem;margin-bottom:8px;}
+  .hyp .a{border-top:3px solid var(--accent);} .hyp .b{border-top:3px solid var(--good);}
+  figure{margin:18px 0;}
+  .fig-img{width:100%;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff;transition:transform .15s;}
+  .fig-img:hover{transform:scale(1.006);}
+  figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0;}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:#f8fafc;color:var(--slate);font-weight:700;border-bottom:2px solid #cbd5e1;}
+  td.pos{color:var(--good);font-weight:700;} td.neg{color:var(--accent);font-weight:700;}
+  tr.hl td{background:#f0fdf4;}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;}
+  .tag.up{background:#dcfce7;color:#166534;} .tag.dn{background:#fee2e2;color:#991b1b;} .tag.flat{background:#e2e8f0;color:#334155;}
+  .layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px;}
+  .layer{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;}
+  .layer .lno{font-size:.72rem;font-weight:800;color:var(--accent);letter-spacing:1px;}
+  .conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px;}
+  .conv>div{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;background:#fff;}
+  .conv .big{font-size:1.25rem;font-weight:900;}
+  .conv .big.dn{color:var(--accent);} .conv .big.up{color:var(--good);}
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);}
+  .lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.95);justify-content:center;align-items:center;cursor:zoom-out;}
+  .lb img{max-width:96%;max-height:92%;border-radius:8px;}
+  .lb .x{position:absolute;top:18px;right:28px;color:#fff;font-size:2rem;cursor:pointer;}
+  @media(max-width:640px){.hyp{grid-template-columns:1fr;}h1{font-size:1.55rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="doc-head">
+    <div class="kicker">현상 검증 리포트 · Does Text-Hip Show Up in the Market</div>
+    <h1>'텍스트힙'은 독서시장에서 실제로 확인되는가?<br>생산이 아닌 소비, 운동이 아닌 취향</h1>
+    <p class="sub">SNS 화제 너머 — 검색 절대량·출판사 재무·독립출판·독립서점 4개 실측 레이어로 추적</p>
+    <div class="meta">
+      <span><b>질문</b> 텍스트힙이 시장 행동으로 확인되는가</span>
+      <span><b>데이터</b> 네이버 검색광고/데이터랩 · DART · 텀블벅 16,625건 · 동네서점</span>
+      <span><b>기간</b> 2018–2026 (핵심 2023–2025)</span>
+      <span><b>성격</b> 관찰적 검증(인과 아님)</span>
+    </div>
+  </div>
+
+  <!-- 0. VERDICT -->
+  <section>
+    <div class="verdict">
+      <div class="kicker">핵심 결론 · Bottom Line</div>
+      <h2>텍스트힙은 '책을 만들고 파는 쪽'엔 흔적이 없다. 기존 고전·세계문학을 '소비하는 좁은 취향'으로만 확인된다.</h2>
+      <p>텍스트힙이 독서시장에 남긴 유일하게 또렷한 실측 신호는 <strong>민음사로 대표되는 기성 출판사의 고전·세계문학 소비 채널</strong>(매출 +45%)과 <strong>20대 여성 검색</strong>이다. 반대로 공급 측 — 독립출판(텀블벅 문학 −36%), 독립서점 신규 개점(−75%), 문학 출판사 전수 매출(실질 −1.9%) — 은 모두 무반응이거나 오히려 위축됐다. '독립출판·독립서점 르네상스'라는 통념은 데이터로 지지되지 않는다. 게다가 '텍스트힙'은 검색 절대량으로 보면 <strong>피크에서조차 니치</strong>였다.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="n green">+45%</div><div class="l">민음사 매출 ’23→’25 (고전·세계문학, 한강 무관)</div></div>
+        <div class="kpi"><div class="n red">−36%</div><div class="l">텀블벅 문학 독립출판 ’21→’25</div></div>
+        <div class="kpi"><div class="n red">143→36</div><div class="l">독립서점 연간 신규 개점 (’18→’25)</div></div>
+        <div class="kpi"><div class="n amber">9.3천→2천</div><div class="l">텍스트힙 월 검색량 (피크→현재, 민음사 9만의 1/10)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. QUESTION -->
+  <section>
+    <div class="sec-num">01 — 질문</div>
+    <h2>이 리포트가 답하는 질문</h2>
+    <p class="lead">언론·SNS는 '텍스트힙'(읽는 것이 멋지다는 유행)을 독서 부활의 신호로 다뤘다. 본 리포트의 질문은 <em>시장 규모가 회복했는가</em>가 아니라, 더 앞선 질문이다 — <strong>그 화제가 실제 시장 '행동'으로 확인되는가?</strong></p>
+    <div class="hyp">
+      <div class="a">
+        <h4>H-생산 · 공급이 반응했다</h4>
+        <p style="font-size:.92rem;color:var(--slate);margin:0;">텍스트힙이 독서 수요를 끌어올렸다면 → 책을 <em>만들고 파는</em> 활동이 늘어야 한다: 독립출판 프로젝트 증가, 독립서점 신규 개점 증가, 문학 출판사 매출의 <em>전반적</em> 성장.</p>
+      </div>
+      <div class="b">
+        <h4>H-소비 · 좁은 취향에 그쳤다</h4>
+        <p style="font-size:.92rem;color:var(--slate);margin:0;">텍스트힙이 일부의 <em>소비 취향</em>(기존 고전·세계문학 구매, '인증' 문화)에 머물렀다면 → 효과는 특정 채널(예: 민음사)·특정 코호트(20대 여성)에 국한되고, 공급 지표는 무반응이어야 한다.</p>
+      </div>
+    </div>
+    <div class="callout neutral"><strong>판별 기준:</strong> H-생산이 옳다면 독립출판·독립서점·문학출판이 <em>동반 증가</em>해야 한다. 아래 네 레이어는 그 반대를 가리킨다.</div>
+  </section>
+
+  <!-- 2. METHOD -->
+  <section>
+    <div class="sec-num">02 — 방법</div>
+    <h2>4개 실측 레이어</h2>
+    <p>SNS 화제 자체가 아니라 <strong>돈·등록·등재가 남긴 실측 흔적</strong>만 본다. 학습·유통 대기업(교보·메가스터디 등)은 이 질문과 무관해 <strong>의도적으로 제외</strong>하고, 문학·독립 영역에 집중한다.</p>
+    <div class="layers">
+      <div class="layer"><div class="lno">D · 검색 수요</div><b>네이버 검색광고+데이터랩</b><br><span style="font-size:.85rem;color:var(--muted)">정규화 추이를 절대 검색량(월 실수)으로 환산.</span></div>
+      <div class="layer"><div class="lno">S1 · 기성 출판사</div><b>DART 감사 재무</b><br><span style="font-size:.85rem;color:var(--muted)">문학 출판사 매출·재고. 민음사 등 전수.</span></div>
+      <div class="layer"><div class="lno">S2 · 독립출판</div><b>텀블벅 16,625건 전수</b><br><span style="font-size:.85rem;color:var(--muted)">출판 카테고리 크라우드펀딩 census(2011–2026).</span></div>
+      <div class="layer"><div class="lno">S3 · 독립서점</div><b>동네서점 트렌드</b><br><span style="font-size:.85rem;color:var(--muted)">전국 독립서점 운영수·신규 개점 추이.</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:.92rem;color:var(--muted)">D는 <em>수요</em>, S1–S3는 <em>공급</em>이다. 한강/노벨상 효과는 한강 보유사(창비·문학동네)를 분리해 통제한다.</p>
+  </section>
+
+  <!-- 3. FINDINGS -->
+  <section>
+    <div class="sec-num">03 — 발견</div>
+    <h2>증거</h2>
+
+    <h3>F1. 검색 실측 — '텍스트힙'은 피크에서조차 니치였다</h3>
+    <p>정규화 추이(데이터랩)를 실제 월 검색량(검색광고)에 앵커링하면, 텍스트힙은 2024년 8월 <strong>월 약 9,300건</strong>으로 정점을 찍고 현재 약 2,060건이다. 그러나 같은 시점 <strong>'민음사' 검색은 월 90,400건</strong> — 텍스트힙은 피크에서도 그 1/10이었다. 단어는 작았다. 반면 그것이 가리키는 <em>행동</em>(세계문학전집 7,700·시집 6,860)은 훨씬 큰 실체다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/texthip_search_reality.png" alt="텍스트힙 절대 검색량과 비교" onclick="lb(this.src)">
+      <figcaption>그림 1. (좌) 텍스트힙 추정 월 절대 검색량 — 종형 후 저수준 정착. (우) 현재 월 검색량 비교: 텍스트힙은 민음사·세계문학전집보다 작다.</figcaption>
+    </figure>
+    <div class="callout warn">'사실상 소멸'도, '거대한 붐'도 아니다. 텍스트힙은 <strong>처음부터 작은 담론어</strong>였고, 피크 −80% 후 낮은 baseline(피크의 ~20%)에서 1년 넘게 횡보 중이다.</div>
+
+    <h3>F2. 유일한 양성 신호 — 민음사: 고전·세계문학 소비 채널</h3>
+    <p>한강 작품이 <strong>없는</strong> 민음사는 노벨상과 무관하게 매출이 142.6→166.5→<strong>206.1억(+45%)</strong> 성장했고, 재고/매출 비율이 <strong>48%→36%</strong>로 개선돼 재고떨이가 아닌 <strong>건전한 실수요 성장</strong>의 모습이다. 세계문학전집·시집·'민음사 북클럽' 등 20대의 고전 소비와 부합한다 — 텍스트힙이 시장 행동으로 나타난 <strong>가장 또렷한 한 지점</strong>이다.</p>
+    <table>
+      <thead><tr><th>문학 3사</th><th>매출 ’23→’25</th><th>재고/매출 ’23→’25</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>민음사</td><td class="pos">+45%</td><td>48% → 36%</td><td style="text-align:left;color:var(--good)">회전 개선 = 건전 성장</td></tr>
+        <tr><td>문학동네 <span class="tag dn">한강</span></td><td>+14%</td><td>34% → 33%</td><td style="text-align:left;color:var(--muted)">2024 노벨 급등 후 반락</td></tr>
+        <tr><td>김영사</td><td>−3%</td><td>28% → 32%</td><td style="text-align:left;color:var(--accent)">정체 속 재고 증가</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img class="fig-img" src="data/reports/dart_literary_financials.png" alt="문학 3사 매출·재고" onclick="lb(this.src)">
+      <figcaption>그림 2. 김영사·민음사·문학동네 매출(좌)·재고자산(우). 민음사만 매출↑·재고회전↑ 동반. 단위: 억원.</figcaption>
+    </figure>
+
+    <h3>F3. 그러나 문학 출판 '전반'은 횡보 — 한강은 일회성</h3>
+    <p>그런데 민음사는 예외다. 문학·일반 출판사를 <strong>전수 집계</strong>하면, 한강을 보유한 2개사(창비·문학동네)의 2024년 급등을 빼고 나면 <strong>한강 없는 9개사는 명목 +2.5%, 실질 −1.9% 역성장</strong>이다. 노벨상 효과(2024년 단년 약 +306억)는 2025년 −18% 반락했다. 즉 민음사를 일반화할 수 없다 — 문학 출판사 매출의 <em>전반적</em> 성장은 없다.</p>
+    <table>
+      <thead><tr><th>그룹</th><th>2023</th><th>2024</th><th>2025</th><th>’23→’25 실질</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag dn">한강</span> 창비·문학동네</td><td>577</td><td>890</td><td>729</td><td class="muted">+26%(명목)</td></tr>
+        <tr class="hl"><td><span class="tag flat">기저</span> 한강 없는 9개사</td><td>2,167</td><td>2,193</td><td>2,220</td><td class="neg">−1.9%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>F4. 독립출판(텀블벅) — '붐'은 디지털 부업상품, 문학은 −36%</h3>
+    <p>출판 크라우드펀딩 16,625건 전수를 보면 2023년 프로젝트가 +81% 폭증한다. 그러나 이 폭증은 거의 전부 <strong>'전자책·템플릿'</strong>(453→1,622, +258%) — 인쇄 가이드·굿즈 제작 모음·수익화 노하우·작법서 같은 <strong>디지털 부업상품</strong>이지 독서문화 문학이 아니다. 정작 <strong>문학계열(문학·에세이·그림책·아트북)은 806(’21)→519(’25), −36%로 감소</strong>했다. 텍스트힙은 독립출판 <em>문학</em> 공급을 키우지 못했다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/tumblbug_decomposition.png" alt="텀블벅 출판 펀딩 분해" onclick="lb(this.src)">
+      <figcaption>그림 3. 텀블벅 출판 펀딩 분해 — 주황(전자책·템플릿)이 2023년 폭증, 남색·빨강 라인(문학계열)은 추세 하락.</figcaption>
+    </figure>
+
+    <h3>F5. 독립서점 — 신규 개점은 텍스트힙 기간에도 둔화</h3>
+    <p>전국 독립서점 운영수는 785(’21)→887(’25)로 완만히 늘었지만, 이는 폐점이 개점을 늦게 따라간 결과다. <strong>연간 신규 개점은 143(’18 정점)→92(’22)→64(’24)→36(’25)</strong>으로 텍스트힙 기간 내내 하락해 역대 최저를 찍었다(폐점율 47%). 새 독립서점이 텍스트힙으로 늘었다는 신호는 없다 — 포화·교체 장세다.</p>
+    <figure>
+      <img class="fig-img" src="data/reports/bookstore_openings.png" alt="독립서점 신규 개점 추이" onclick="lb(this.src)">
+      <figcaption>그림 4. 독립서점 연간 신규 개점(막대)은 급감, 운영 총수(선)는 포화 정체. 출처: 동네서점 트렌드 2025.</figcaption>
+    </figure>
+
+    <h3>F6. 수렴 — 수요의 한 채널만 켜지고, 공급 세 채널은 꺼져 있다</h3>
+    <p>독립된 네 레이어가 한 방향을 가리킨다: 텍스트힙은 <strong>기성 고전·세계문학 소비</strong>라는 한 채널에서만 켜졌고, <strong>생산·공급(독립출판·독립서점·문학출판 전반)</strong>은 무반응이거나 위축됐다.</p>
+    <div class="conv">
+      <div><div class="big up">+45%</div>민음사 (소비 채널)<br>고전·세계문학</div>
+      <div><div class="big dn">−1.9%</div>문학출판 전수<br>(한강 제외, 실질)</div>
+      <div><div class="big dn">−36%</div>독립출판 문학<br>(텀블벅)</div>
+      <div><div class="big dn">−75%</div>독립서점 신규 개점<br>(’18→’25)</div>
+    </div>
+  </section>
+
+  <!-- 4. LIMITATIONS -->
+  <section>
+    <div class="sec-num">04 — 한계</div>
+    <h2>이 검증이 말하지 않는 것</h2>
+    <ul>
+      <li><strong>관찰적 분석</strong> — 통제집단이 없어 인과가 아닌 시기적 정합성만 진술한다.</li>
+      <li><strong>대용지표</strong> — 검색≠독서·구매, salesPoint≠판매량. 텀블벅·동네서점은 각각 한 플랫폼/한 집계의 표본이다.</li>
+      <li><strong>채널 이동 가능성</strong> — 독립출판 문학 감소의 일부는 다른 플랫폼·경로로의 이동일 수 있다.</li>
+      <li><strong>민음사 인과</strong> — '북클럽 효과' 등은 회사 부문별 데이터 없이는 확증 불가. 흥미로운 단일 사례다.</li>
+      <li><strong>정의 차이</strong> — 동네서점 '운영수' 시계열은 폐점 차감 기준으로, 일부 보도 누적수치와 다르다.</li>
+    </ul>
+  </section>
+
+  <!-- 5. CONCLUSION -->
+  <section>
+    <div class="sec-num">05 — 결론</div>
+    <h2>진단</h2>
+    <p class="lead">증거는 H-소비를 지지한다. 텍스트힙은 한국 독서시장에 <strong>실재했지만, 생산이 아닌 소비, 운동이 아닌 취향</strong>으로 확인된다.</p>
+    <p>그것은 '새 책을 만드는 흐름'(독립출판·독립서점)을 키우지 못했고 — 오히려 그 공급 채널은 줄었다 — 대신 <strong>기존 고전·세계문학을 소비하는 좁은 취향</strong>(민음사 채널, 20대 여성)으로만 흔적을 남겼다. 처음의 직관('1인출판·독립서점이 영향을 받았을 것')은 데이터로 반증된다. 동시에 '거대한 독서 붐'이라는 서사도 검색 절대량 앞에서 과장이다.</p>
+    <div class="callout good"><strong>한 문장 진단:</strong> 텍스트힙은 한국 독서시장에서 <strong>좁고 실재하는 소비 취향</strong>으로 확인된다 — 고전·세계문학을 향한. 그러나 그것을 '독립출판·독립서점의 부활'로 확장하는 것은 데이터가 허락하지 않는다. — <em>신뢰도: 높음(수요 1 + 공급 3 레이어 수렴)</em></div>
+  </section>
+
+  <footer>
+    출처: 네이버 검색광고 API(절대 검색량) · 네이버 데이터랩 · 금융감독원 DART · 텀블벅(출판 카테고리 전수 16,625건) · 동네서점 트렌드 2025(bookshopmap). ·
+    분석 성격: 관찰적 현상 검증(인과의 직접 입증 아님). · 실질 환산 근사 CPI 기준. ·
+    재현 스크립트: <code>fetch_naver_searchad.py</code>, <code>combine_searchvolume.py</code>, <code>fetch_tumblbug_publishing.py</code>, <code>analyze_tumblbug.py</code>, <code>plot_texthip_market.py</code> 외. · © 2026 Reading-Market Phenomenon Check.
+  </footer>
+
+</div>
+<div class="lb" id="lb" onclick="this.style.display='none'"><span class="x">&times;</span><img id="lbimg" src="" alt=""></div>
+<script>function lb(src){var b=document.getElementById('lb');document.getElementById('lbimg').src=src;b.style.display='flex';}</script>
+</body>
+</html>

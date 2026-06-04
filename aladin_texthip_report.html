@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>'텍스트힙' 점검 리포트 — 노벨상 효과 분리 (v2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Noto Sans KR',sans-serif;background:#fdf2f8;color:#1e293b;padding:40px 20px;line-height:1.6;}
+  .container{max-width:1000px;margin:0 auto;}
+  header{text-align:center;margin-bottom:40px;}
+  h1{font-size:2.2rem;color:#db2777;font-weight:900;margin-bottom:8px;}
+  .subtitle{color:#64748b;}
+  .card{background:#fff;border-radius:16px;padding:30px;margin-bottom:32px;box-shadow:0 10px 15px -3px rgba(0,0,0,.05);border:1px solid #fce7f3;}
+  .card h2{font-size:1.4rem;border-bottom:2px solid #db2777;padding-bottom:8px;margin-bottom:16px;display:inline-block;}
+  .chart-img{width:100%;border-radius:8px;border:1px solid #fce7f3;margin-top:14px;}
+  .note{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px 16px;border-radius:0 8px 8px 0;font-size:.92rem;color:#7c2d12;margin-top:14px;}
+  ul{margin:10px 0 0 18px;} li{margin-bottom:6px;}
+</style></head><body>
+<div class="container">
+  <header>
+    <h1>'텍스트힙' 점검 리포트</h1>
+    <p class="subtitle">노벨상(한강) 효과를 분리했을 때 문학 베스트셀러 점유율은 어떻게 움직이는가</p>
+  </header>
+
+  <div class="note" style="margin-bottom:28px;">⚠️ <strong>보조 참고 자료</strong>: 알라딘 베스트셀러(L2)는 상위권 한정 표본이라 메인 보고서의 <strong>핵심 결론 근거에서는 제외</strong>되었습니다. 추세 참고용입니다. 핵심 근거는 KOSIS(L1)·네이버 검색(L3).</div>
+
+  <div class="card">
+    <h2>분석 기준</h2>
+    <ul>
+      <li>데이터: 알라딘 주간 베스트셀러 Top 100, 36개월(2023.06~2026.05) 캐시.</li>
+      <li>'순수 텍스트힙 문학' = <strong>소설/시/희곡 단독</strong>. 에세이·만화/라이트노벨은 별도 카테고리로 분리(합산하지 않음).</li>
+      <li>노벨상 효과 분리: 저자에 '한강'이 포함된 도서를 제외하고 점유율을 재계산.</li>
+      <li>측정값은 목록 내 <strong>비중</strong>이며 판매량이 아님.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>소설/시/희곡 점유율 — 전체 vs '한강' 제외</h2>
+    <img class="chart-img" src="data/reports/texthip_filtered_trend.png" alt="한강 제외 소설 점유율 추이">
+    <p style="margin-top:14px;">소설/시/희곡 단독 점유율은 2023년 하반기 약 17%에서 2025년 이후 약 24% 수준으로 상승했습니다.
+    2024-10 노벨상 직후의 급등분은 '한강' 도서를 제외하면 상당 부분 줄어들지만(회색 점선),
+    그 이후로도 평시 수준을 다소 웃도는 흐름이 이어집니다. 이는 노벨상 단발성 효과만으로는 설명되지 않는
+    문학 선호의 완만한 상승과 <strong>일관됩니다</strong>.</p>
+    <div class="note">⚠️ 단정적 결론(완전 입증)이 아니라 관찰적 경향입니다. 표본은 알라딘 베스트셀러에 한정되며,
+    카테고리 분류는 알라딘 2차 분류 기준입니다. 에세이(현재 약 7%)를 포함하면 '넓은 의미의 문학'
+    점유율은 더 커지지만, 본 리포트는 보수적으로 소설 단독 지표를 핵심으로 제시합니다.</div>
+  </div>
+</div></body></html>
